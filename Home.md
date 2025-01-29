@@ -4,7 +4,7 @@ This is the computational physics wiki done by Samyak Tuladhar. This documents a
 
 ## Contents 
 
-- [Lab I](https://github.com/Samyak-DT/computational_physics.wiki.git)
+- [Lab I](https://github.com/Samyak-DT/computational_physics/wiki/Lab-I)
 - [Lab II](#Lab-II)
 
 
