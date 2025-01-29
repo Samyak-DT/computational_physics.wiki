@@ -4,10 +4,10 @@ This is the computational physics wiki done by Samyak Tuladhar. This documents a
 
 ## Contents 
 
-[Lab I][##Lab I]
-[Lab II][##Lab II
+- [Lab I](#Lab-I)
+- [Lab II](#Lab-II)
 
-## Lab I
+## Lab-I
 
-## Lab II
+## Lab-II
 
