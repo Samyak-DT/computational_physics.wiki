@@ -8,5 +8,4 @@ This is the computational physics wiki done by Samyak Tuladhar. This documents a
 
 - [Lab I](https://github.com/Samyak-DT/computational_physics/wiki/Lab-I)
 - [Lab II](https://github.com/Samyak-DT/computational_physics/wiki/Lab-II)
-
-
+- [Lab III](https://github.com/Samyak-DT/computational_physics/wiki/Lab-III)
