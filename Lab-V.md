@@ -322,7 +322,7 @@ plt.legend()
 
 ## Conservation of Energy 
 
-As we can see, the energy is much more stable and constant in time, than the Euler method. 
+As we can see, the energy is much more stable and constant in time, than the Euler method, making this a more accurate model for oscillatory motion.  
 
 ![image](https://github.com/user-attachments/assets/bbb7a2e7-2632-4c2b-93a0-7398c6ad4255)
 
@@ -341,9 +341,238 @@ plt.ylabel("Energy(J)")
 
 # Euler-Cromer for more Realistic Motion of Spring and Pendulum 
 
-## Euler-Cromer Method for Simple Harmonic Oscillator with Damping 
+Therefore, we found out that Euler-Cromer method is a much better method to simulate oscillatory motion than the original Euler Method. But till now, we have been just modeling ideal simple harmonic motion. In order to create a more realistic model of a real-life simple harmonic oscillator, we need to add in the following factors into our model. 
 
-## Damped and Driven Mass on a Spring 
+## Friction/Damping of the Simple Harmonic Oscillator 
 
-## Damped and Driven Pendulum 
+For a simple harmonic oscillator, the equation for a mass on a spring with a damping force is: 
+
+$$ a_x = \omega^2  x - q v_x $$
+
+where $\omega^2=\frac{k}{m}$ 
+
+## Driving External Force on the Simple Harmonic Oscillator 
+
+Adding a driving force in addition to the damping force will make the acceleration equation becomes 
+
+$$a_x = - \omega^2 x - q v_x + F_D sin(\Omega_D t)$$
+
+For this more realistic we can use the same [***initialization***](#Coding-Functions) functions we used earlier. But we'll need a new ***acceleration*** and ***calculate*** functions in order to account for the new parameters. 
+
+Therefore, the new ***acceleration function*** takes in a lot more optional parameters according to what the user wants to model. Therefore, if the user wants to just model a simple harmonic it can just input the needed parameters to model a ideal simple harmonic oscillator. This means they can model a ideal simple harmonic oscillator, SHO with just damping, SHO with just driven force, and SHO with both damping and driven force. 
+
+Code: 
+
+```python 
+def acceleration(omega, x, q=0, vx=0,FD=0,omegaD=0,t=0):
+  """
+  description:
+    Program that does the acceleration with friction if provided the parameters
+  parameters:
+    angular frequency, $\omega$ (`omega`)
+    displacement from equilibrium, $x$
+    damping parameter, $q$
+     - make this an optional input with a default value of zero.
+    velocity in the x direction, $v_x$
+     - make this an optional input with a default value of zero.
+  return:
+    acceleration
+  """
+  # your code here
+  a = -omega**2 * x - q * vx + FD*np.sin(omegaD*t)
+  return a
+```
+
+Just like the above function, the ***calculate*** function needs to also take in those same optional parameters from the user as this functions calls on the acceleration function and therefore needs to be able to give those values in order for the model to run properly.
+
+Code: 
+
+```python 
+def calculate(x,v,t,omega,dt,q_in=0,FD_in=0,omegaD_in=0):
+  """
+  description: calculates the positon and velocity as a function of time using the Euler method
+  parameters:
+    time array
+    position array
+    velocity array
+    angular frequency, $omega$
+    time step, dt
+    optional parameter (damping), $q=0$
+  return:
+    position array
+    velocity array
+    time array
+  """
+  # your code here
+  for i in range(1,len(t)):
+    #if i < 2:
+      #print(FD_in)
+    v[i]=v[i-1] + acceleration(omega,x[i-1],q=q_in,vx=v[i-1],FD=FD_in,omegaD=omegaD_in,t=t[i-1])*dt
+    x[i]=x[i-1] + v[i]*dt
+    t[i] = t[i-1] + dt
+  return x,v,t
+```
+
+We used these function in order to a few different scenarios. 
+
+### SHO With Damping
+
+We chose 0,0.5,2.0,5.0 as values for the coefficient of damping and modeled a SHO with just damping in order to see its position vs time and the phase space(velocity vs position)
+
+![image](https://github.com/user-attachments/assets/477d906c-d7d3-44ed-91ce-bbc6bc2d118c)
+
+As we can see in the image, as the the coefficient of friction increase, the faster it comes to a stop, but while in the phase space, q=5 (red) seems to rest much faster q=2(green), if you look at position vs time q=2(green) comes to rest much faster meaning q=5(red) is overdamped. 
+
+Code: 
+
+```python 
+A = .05
+m = 1
+k = 1
+x0 = A
+vx0 = 0
+phi = 0
+# calculate omega from k and m
+omega = np.sqrt(k/m)
+# calculate the period from omega
+T = 2*np.pi/omega
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 3x the period
+tmax = 3*T
+
+# create figure and set the figure size to (10,4)
+plt.figure(figsize=(10,4))
+
+# adjust spacing between subplots
+plt.subplots_adjust(wspace=.3)
+
+
+# choose 3 different values of q to create the damping scenarios shown above
+qvals = [0, 0.5, 2, 5]
+for myq in qvals:
+  # call initialize
+  pos_damp , vel_damp, t_damp = initialize(x0,vx0,tmax,dt)
+
+
+  # call calculate
+  pos_damp_out,vel_damp_out,t_damp=calculate(pos_damp,vel_damp,t_damp,omega,dt,q_in=myq)
+
+
+  plt.subplot(1,2,1)
+  # plot position versus time
+  plt.plot(t_damp,pos_damp_out, label=f"q = {myq}")
+
+  plt.subplot(1,2,2)
+  # plot velocity vs position - the phase space diagram
+  plt.plot(pos_damp_out,vel_damp_out, label=f"q = {myq}")
+
+plt.subplot(1,2,1)
+# overplot your analytic solution from Part 1
+t_analytic = np.linspace(0,tmax,1000)
+xeqn = A*np.cos(omega*t_analytic)
+plt.plot(t_analytic,xeqn,ls='--',lw=3,label='Analytic Solution')
+
+
+# label axes for subplot(1,2,1) using 16 point font
+plt.xlabel("Time(sec)", fontsize=16)
+plt.ylabel("Position(m)",fontsize=16)
+# add a title and legend for suplot(1,2,1)
+plt.title("Different damping for SHM")
+plt.legend()
+plt.subplot(1,2,2)
+# label axes for subplot(1,2,2) using 16 point font
+plt.xlabel("Position(m)",fontsize=16)
+plt.ylabel("Velocity(m/s)",fontsize=16)
+# add a title (Phase Space Diagram) and legend for suplot(1,2,2)
+plt.title("Phase Space Diagram for SHM")
+plt.legend()
+```
+### SHO with Damping and Driven 
+
+Now we kept both damping and an external damping force. We kept the Coefficient of friction as 0.5 for all models while we varied the damping force with 0,0.5 and 1.2 as the values. As we can see, this external driving force really causes chaotic motion to appear in our systems to appear especially when FD=1.2
+
+![image](https://github.com/user-attachments/assets/2873fa62-7546-405b-9dd5-c89d476593b9)
+
+Code: 
+
+```python 
+A = .05
+m = 1
+k = 1
+# set the initial conditions to easy values
+x0 = A
+vx0 = 0
+phi = 0
+
+# calculate omega from k and m
+omega = np.sqrt(k/m)
+# calculate the period from omega
+T = 2*np.pi /omega
+
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 15x the period
+tmax = 15*T
+
+# add a figure with a figsize = (10,4)
+plt.figure(figsize=(10,4))
+# adjust the spacing between plots
+plt.subplots_adjust(wspace=.3)
+
+# use q = 0.5 while we vary the values of FD
+myq = 0.5
+
+# set the frequency of the damping force, OmegaD, to 1/3 of the
+# natural frequency omega
+OmegaD = 1/3*omega
+
+# create a list of values to loop over
+FDlist = [0, 0.5, 1.2]
+for FD in FDlist:
+  # call initialize and save returned arrays as t, x, and v
+  x_in, v_in, t_in = initialize(x0,vx0,tmax,dt)
+
+  # call calculate
+  x,v,t=calculate(x_in,v_in,t_in,omega,dt,q_in=myq,FD_in=FD, omegaD_in=OmegaD)
+
+
+  plt.subplot(1,2, 1)
+  # plot position versus time, label each plot with value of q and FD
+  plt.plot(t,x,label=f"q={myq}, FD={FD}")
+
+
+  plt.subplot(1,2,2)
+  # plot velocity vs position to create a phase-space diagram
+  plt.plot(x,v,label=f"q={myq}, FD={FD}")
+  # label each plot with value of q and FD
+
+
+
+
+# overplot your analytic solution from Part 1
+plt.subplot(1,2,1)
+t_analytic = np.linspace(0,tmax,1000)
+xeqn = 0.05*np.cos(omega*t_analytic)
+plt.plot(t_analytic,xeqn,ls='--',lw=1,label='Analytic Solution')
+
+# add legend, labels and title for the left plot
+plt.title("SHO with Damping")
+plt.xlabel("Time(sec)")
+plt.ylabel("Position(m)")
+plt.legend()
+
+plt.subplot(1,2,2)
+# add legend, labels and title for the right plot
+plt.title("Phase Space")
+plt.xlabel("Position(m)")
+plt.ylabel("Velocity(m/s)")
+plt.legend()
+```
+
+
+## Euler-Cromer Method for Damped and Driven Pendulum 
+
 
