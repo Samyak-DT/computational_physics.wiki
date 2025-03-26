@@ -571,8 +571,129 @@ plt.xlabel("Position(m)")
 plt.ylabel("Velocity(m/s)")
 plt.legend()
 ```
-
-
 ## Euler-Cromer Method for Damped and Driven Pendulum 
+
+We need to change the functions around for a pendulum as the equations differ from SHO to pendulum. SHO while simple harmonic was linear while pendulum is more circular, therefore, we need to deal with the angles. 
+
+The acceleration for a  ideal simple pendulum is 
+
+$$ \frac{d^2 \theta}{d t^2} = - \frac{g}{L} sin(\theta)$$
+
+where $\omega^2 = \frac{g}{L}$ 
+
+Therefore, keeping in the above factors would make it the acceleration of the pendulum as the following 
+
+$$ a_{\theta} = - \omega^2 sin(\theta) - q v_x + F_D sin(\Omega_D t)$$
+
+Therefore, seeing the changes the new ***acceleration function*** will need to have omega and vx as new parameters and change the formula to calculate the calculation 
+
+```python 
+def accelerationP(omega, x, q=0,vx=0,FD=0,OmegaD=0,t=0):
+  """
+  description:
+    Finds the acceleration of the pendulum with firction and driving force if
+    certain parameters are provided
+  parameters:
+    omega: angular velocity
+    theta: angle of the pendulum
+  optional:
+    q: Coefficient of Friction. Default Value = 0
+    F_D: Driving Force. Default Value = 0
+    omega_t: External Angular Velocity. Default Value = 0
+    t: Time-Array, Default Value = 0
+  return:
+    a: Acceleration
+  """
+  # your code here
+  g = 9.8
+  ax = -omega**2*np.sin(x) - q*vx + FD* np.sin(OmegaD*t)
+  return ax
+```
+
+Other than needing the same changes as above, there's also changes as seeing chaotic motion, we need to account for the fact that the pendulum can go over therefore, we need to subtract or add $2 \pi$ depending on how it goes over. Like before, we kept coefficient of damping same for all models(0.5) and then changed the driving force (0,0.5,1.2). Also we can see the true chaotic nature of these system especially for FD=1.2. The straight lines indicate that pendulum went over the top and back under many times showing how chaotic the system got. 
+
+![image](https://github.com/user-attachments/assets/ec7f8045-209b-4de4-9121-e639c313f3cc)
+
+Code: 
+
+```python 
+theta0 = np.pi/6
+omega0 = 0
+g = 9.8
+l = 9.8
+omega = np.sqrt(g/l)
+
+# calculate period T from omega
+T = 2*np.pi/omega
+
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 10x the period
+tmax = 10 * T
+
+# we will use a damping constant of 0.5 and explore the impact of
+# different driving forces
+myq = 0.5
+
+# we set the frequency of the driving force to 2/3 of the natural frequency
+OmegaD = 2/3*omega
+A = theta0
+
+###   PLOTTING
+# make a figure with figsize=(10,4)
+plt.figure(figsize=(10,4))
+
+# adjust spacing between plots
+plt.subplots_adjust(wspace=.3)
+
+
+# calculate the result for the following damping forces
+FDlist = [0, 0.5, 1.2]
+
+# loop over values of FD
+for FD in FDlist:
+  # call initialize
+  x,v,t = initialize(theta0, omega0, tmax, dt)
+
+  # call calculateP
+  pend_time, pend_position, pend_velocity = calculateP(t,x,v,omega,dt,q=myq,FD=FD,OmegaD=OmegaD)
+
+
+  # plot position versus time in plt.subplot(1,2,1)
+  plt.subplot(1,2,1)
+  plt.plot(pend_time, pend_position, label=f'q = {myq}, FD = {FD}')
+
+  # plot velocity vs time in plt.subplot(1,2,2)
+  plt.subplot(1,2,2)
+  plt.plot(pend_position, pend_velocity, label=f'q = {myq}, FD = {FD}')
+
+# overplot your analytic solution
+plt.subplot(1,2,1)
+t_analytic = np.linspace(0,tmax,1000)
+xeqn = A*np.cos(omega*t_analytic)
+plt.plot(t_analytic, xeqn, label='Analytic Solution', linestyle='--')
+
+# label axes for subplot(1,2,1) using 16 point font
+plt.subplot(1, 2, 1)
+plt.xlabel("Time (s)", fontsize=16)
+plt.ylabel("Position (m)", fontsize=16)
+
+# add a title and legend for suplot(1,2,1)
+plt.title("Position vs Time")
+plt.legend()
+
+# label axes for subplot(1,2,2) using 16 point font
+plt.subplot(1, 2, 2)
+plt.xlabel("Position (m)", fontsize=16)
+plt.ylabel("Velocity (m/s)", fontsize=16)
+
+# add a title (Phase Space Diagram) and legend for suplot(1,2,2)
+plt.title("Phase Space Diagram")
+plt.legend()
+
+plt.show()
+```
+
 
 
