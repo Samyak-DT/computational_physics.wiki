@@ -20,7 +20,7 @@ We made a **initialize** function that does the following
 
 * The function should:
   * Initialize the position, velocity arrays of both components
-  * Keep the initial conditions of the position and velocity of both components into both arrays
+  * Keep the initial conditions of the position and velocity of both components into arrays
 
 * The function should return the following arrays: 
   * tarr: Array of time values, in s
@@ -44,7 +44,7 @@ def init(x0,y0,v0x,v0y,tmax,dt):
 
   Process:
     Initialize the position, velocity arrays of both components
-    Keep the initial conditions of the position and velocity of both components into both arrays
+    Keep the initial conditions of the position and velocity of both components into arrays
 
   Returned Values: 
     tarr: Array of time values, in s
