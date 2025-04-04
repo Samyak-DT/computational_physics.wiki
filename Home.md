@@ -11,3 +11,4 @@ This is the computational physics wiki done by Samyak Tuladhar. This documents a
 - [Lab III](https://github.com/Samyak-DT/computational_physics/wiki/Lab-III)
 - [Lab IV](https://github.com/Samyak-DT/computational_physics/wiki/Lab-IV)
 - [Lab V](https://github.com/Samyak-DT/computational_physics/wiki/Lab-V)
+- [Lab VI](https://github.com/Samyak-DT/computational_physics/wiki/Lab-VI)
