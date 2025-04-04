@@ -11,27 +11,23 @@ We simplified the planetary motion model into a two-body system between the sun 
 We made a **initialize** function that does the following 
 
 * Input
-  * initial x position, $x_0$
-  * initial y position, $y_0$
-  * initial x velocity, $v_{0x}$
-  * initial y velocity, $v_{0y}$
-  * total time, $tmax$
-  * time step, $dt$
+  * x0: Initial x-position
+  * y0: Initial y-position
+  * v0x: Initial x-velocity
+  * v0y: Initial y-velocity 
+  * tmax: Total Time
+  * dt: Timestep
 
 * The function should:
-  *  calculate the number of time steps
-  * create the tarr, xarr, yarr, vxarr, vyarr arrays using `np.zeros`
-  * set the first value of the xarr array to $x_0$
-  * set the first value of the yarr array to $y_0$
-  * set the first value of the vxarr array to $v_{0x}$
-  * set the first value of the vyarr array to $v_{0y}$
+  * Initialize the position, velocity arrays of both components
+  * Keep the initial conditions of the position and velocity of both components into both arrays
 
-* The function should return the following arrays *in this order*:
-  * time array, `tarr`
-  * x position array, `xarr`
-  * y position array, `yarr`
-  * x velocity array, `vxarr`
-  * y velocity array, `vyarr`
+* The function should return the following arrays: 
+  * tarr: Array of time values, in s
+  * xarr: Array of x-position values, in m
+  * yarr: Array of y-position values, in m
+  * vxarr: Array of x-velocity values, in m/s
+  * vyarr: Array of y-velocity values, in m/s
 
 And the code is given below: 
 
@@ -39,27 +35,23 @@ And the code is given below:
 def init(x0,y0,v0x,v0y,tmax,dt):
   '''
   Inputs:
-    initial x position, $x_0$
-    initial y position, $y_0$
-    initial x velocity, $v_{0x}$
-    initial y velocity, $v_{0y}$
-    total time, $tmax$
-    time step, $dt$
+    x0: Initial x-position
+    y0: Initial y-position
+    v0x: Initial x-velocity
+    v0y: Initial y-velocity 
+    tmax: Total Time
+    dt: Timestep
 
   Process:
-    * calculate the number of time steps
-    * create the tarr, xarr, yarr, vxarr, vyarr arrays using `np.zeros`
-    * set the first value of the xarr array to $x_0$
-    * set the first value of the yarr array to $y_0$
-    * set the first value of the vxarr array to $v_{0x}$
-    * set the first value of the vyarr array to $v_{0y}$
+    Initialize the position, velocity arrays of both components
+    Keep the initial conditions of the position and velocity of both components into both arrays
 
-  Returned Values:
-    * time array, `tarr`
-    * x position array, `xarr`
-    * y position array, `yarr`
-    * x velocity array, `vxarr`
-    * y velocity array, `vyarr`
+  Returned Values: 
+    tarr: Array of time values, in s
+    xarr: Array of x-position values, in m
+    yarr: Array of y-position values, in m
+    vxarr: Array of x-velocity values, in m/s
+    vyarr: Array of y-velocity values, in m/s
   '''
   nsteps=int(tmax/dt)
   xarr=np.zeros(nsteps)
@@ -80,14 +72,14 @@ We need a **distance** function that calculates the distance between the Earth x
 Therefore, the following function: 
 
 * Input
-  * x position, $x$
-  * y position, $y$
+  * x: x-position 
+  * y: y-position
 
 * The function should:
   *  calculate the distance between the Earth and Sun
 
 * The function should return :
-  * the distance $r$
+  * r: the distance between the Earth
 
 The code is given below: 
 
@@ -95,15 +87,14 @@ The code is given below:
 def distance(x,y):
   '''
   Inputs:
-    x position, $x$
-    y position, $y$
+    x: x-position
+    y: y-position
 
   Process:
     calculate the distance between the Earth and Sun
-    r = np.sqrt(x**2 + y**2)
 
   Returned Values:
-    the distance $r$
+    r: Distance between the Sun and the Earth 
   '''
   r = np.sqrt(x**2+y**2)
   return r
@@ -116,51 +107,49 @@ We then need a **calculate** function that calculates the position and velocity 
 The function will need to do the following: 
 
 * Input
-  * time array, `tarr`
-  * x position, `xarr`
-  * y position, `yarr`
-  * x velocity, `vxarr`
-  * y velocity, `vyarr`
-  * time step, `dt`
-  * optional argument **cromer** that has a default value of ```True```
+  * xarr: Array of x-position values, in m
+  * yarr: Array of y-position values, in m
+  * tarr: Array of time values, in s
+  * vxarr: Array of x-velocity values, in m/s
+  * vyarr: Array of y-velocity values, in m/s
+  * dt: Timestep
+  * cromer: Boolean to decide to use Euler-Cromer or not. Default Value = True
 
 * The function should:
-  * calculate vx, vy, and time
-  * if ```cromer=True```, use the Euler-Cromer method to calculate x and y
-  * if ```cromer=False```, use the Euler method to calculate x and y
+  * calculate vx, vy, and time 
+  * Give user choice to use either Euler-Cromer or Euler method to calculate
 
-* The function should return the following arrays *in this order*:
-  * time array, `tarr`
-  * $x$ position array, `xarr`
-  * $y$ position array, `yarr`
-  * $v_{x}$ velocity array, `vxarr`
-  * $v_{y}$ velocity array, `vyarr`
+* The function should return the following arrays:
+  * xarr: Array of x-position values, in m
+  * yarr: Array of y-position values, in m
+  * vxarr: Array of x-velocity values, in m/s
+  * vyarr: Array of y-velocity values, in m/s
+  * tarr: Array of time values, in s
 
 The code is given below: 
 
 ```python 
 def calculate(xarr,yarr,tarr,vxarr,vyarr,dt,cromer=True):
   '''
-  Inputs:
-    time array, `tarr`
-    x position, `xarr`
-    y position, `yarr`
-    x velocity, `vxarr`
-    y velocity, `vyarr`
-    time step, `dt`
-    optional argument **cromer** that has a default value of ```True```
+  Input
+    xarr: Array of x-position values, in m
+    yarr: Array of y-position values, in m
+    tarr: Array of time values, in s
+    vxarr: Array of x-velocity values, in m/s
+    vyarr: Array of y-velocity values, in m/s
+    dt: Timestep
+    cromer: Boolean to decide to use Euler-Cromer or not. Default Value = True
 
   Process:
-    calculate vx, vy, and time
-    if cromer=True, use the Euler-Cromer method to calculate x and y
-    if cromer=False, use the Euler method to calculate x and y
+    calculate vx, vy, and time 
+    Give user choice to use either Euler-Cromer or Euler method to calculate
 
-  Returned Values
-    time array, `tarr`
-    $x$ position array, `xarr`
-    $y$ position array, `yarr`
-    $v_{x}$ velocity array, `vxarr`
-    $v_{y}$ velocity array, `vyarr`
+  Returned Values:
+    xarr: Array of x-position values, in m
+    yarr: Array of y-position values, in m
+    vxarr: Array of x-velocity values, in m/s
+    vyarr: Array of y-velocity values, in m/s
+    tarr: Array of time values, in s
   '''
   GM = 4 * np.pi**2
   for i in range(1,len(tarr)):
@@ -188,30 +177,14 @@ def calculate(xarr,yarr,tarr,vxarr,vyarr,dt,cromer=True):
 the make-plot function will need to do the following 
 
 * Input
-  * time array, `tarr`
-  * x position, `xarr`
-  * y position, `yarr`
-  * x velocity, `vxarr`
-  * y velocity, `vyarr`
-
+  * xarr: Array of x-position values, in m
+  * yarr: Array of y-position values, in m
+  * tarr: Array of time values, in s
+  * vxarr: Array of x-velocity values, in m/s
+  * vyarr: Array of y-velocity values, in m/s
 
 * The function should:
-  * set the figure size to (15,4)
-  ```python
-  plt.figure(figsize=(15,4))
-  plt.subplots_adjust(wspace=.35)
-  ```
-  * use the ```plt.subplot``` command to make a plot with one row and three columns.
-  * plot y vs. x in the first panel using scatter, and color the points using the time array.  The following code snippet should help.  Note: we are using ```plt.axis('equal')``` so that the x and y axes are on the same scale.  This will make a circle look like a circle.  Also, plot the position of the Sun using a circle.
-  ```
-  plt.scatter(xarr,yarr,c=tarr,s=10)
-  plt.colorbar(label="Time (yr)")
-  plt.axis('equal')
-  ```
-  * plot xarr, yarr, and the radius (`r = np.sqrt(x**2+y**2) `) vs time in the second plot.
-  * plot vxarr, vyarr, and the magnitude of the total velocity  (`v = np.sqrt(vx**2+vy**2) `) vs time in the third plot.
-  * be sure to label the axes in each plot, and use the correct units.
-  * add a legend to the second and third panels.
+  * plot the trajectory, position vs time (with total distance) and velocity vs time (with total velocity) in three graphs
 
 * The function does not return anything.
 
@@ -221,19 +194,15 @@ The code is given below:
 def plot(xarr,yarr,vxarr,vyarr,tarr):
   '''
   Inputs:
-    time array, `tarr`
-    x position, `xarr`
-    y position, `yarr`
-    x velocity, `vxarr`
-    y velocity, `vyarr`
-
+    xarr: Array of x-position values, in m
+    yarr: Array of y-position values, in m
+    tarr: Array of time values, in s
+    vxarr: Array of x-velocity values, in m/s
+    vyarr: Array of y-velocity values, in m/s
 
   Process:
-    use the ```plt.subplot``` command to make a plot with one row and three columns.
-    plot y vs. x in the first panel using scatter, and color the points using the time array.
-    Note: we are using ```plt.axis('equal')``` so that the x and y axes are on the same scale
-    plot xarr, yarr, and the radius vs time in the second plot.
-    plot vxarr, vyarr, and the magnitude of the total velocity vs time in the third plot.
+    plot the trajectory, position vs time (with total distance) 
+    and velocity vs time (with total velocity) in three graphs
 
   Returned Values:
     None
@@ -270,51 +239,50 @@ def plot(xarr,yarr,vxarr,vyarr,tarr):
 The main function is just a function that calls the above functions and gives us the needed array for the make plots function. Specifically, the function's 
 
 * Input
-  * initial x position, $x_0$
-  * initial y position, $y_0$
-  * initial x velocity, $v_{0x}$
-  * initial y velocity, $v_{0y}$
-  * total time, $tmax$
-  * time step, $dt$
-  * optional argument **cromer** that has a default value of ```True```
+  * xarr: Array of x-position values, in m
+  * yarr: Array of y-position values, in m
+  * tarr: Array of time values, in s
+  * vxarr: Array of x-velocity values, in m/s
+  * vyarr: Array of y-velocity values, in m/s
+  * dt: Timestep
+  * cromer(Optional): Boolean value to choose Euler-Cromer Method. Default Value = True. 
 
 * The function should:
-  * call **initialize**
-  * call **calculate**
-  * call **make_plots**
+  * call **initialize** function with the initial conditions
+  * use the initalized function in **calculate** function
+  * call **make_plots** functon with the arrays calculated in the **calculate** function
 
 
-* The function should return the following arrays *in this order*:
-  * time array, `tarr`
-  * $x$ position array, `xarr`
-  * $y$ position array, `yarr`
-  * $v_{x}$ velocity array, `vxarr`
-  * $v_{y}$ velocity array, `vyarr`
+* The function should return the following arrays: 
+  * xarr: Array of x-position values, in m
+  * yarr: Array of y-position values, in m
+  * tarr: Array of time values, in s
+  * vxarr: Array of x-velocity values, in m/s
+  * vyarr: Array of y-velocity values, in m/s
 
 ```python
 def main(x0,y0,v0x,v0y,tmax,dt,cromer=True):
   '''
-  Inputs:
-    initial x position, $x_0$
-    initial y position, $y_0$
-    initial x velocity, $v_{0x}$
-    initial y velocity, $v_{0y}$
-    total time, $tmax$
-    time step, $dt$
-    optional argument **cromer** that has a default value of ```True```
+  Input
+    xarr: Array of x-position values, in m
+    yarr: Array of y-position values, in m
+    tarr: Array of time values, in s
+    vxarr: Array of x-velocity values, in m/s
+    vyarr: Array of y-velocity values, in m/s
+    dt: Timestep
+    cromer(Optional): Boolean value to choose Euler-Cromer Method. Default Value = True. 
 
   Process:
-    call **initialize**
-    call **calculate**
-    call **make_plots**
+    call **initialize** function with the initial conditions
+    use the initalized function in **calculate** function
+    call **make_plots** functon with the arrays calculated in the **calculate** function
 
-
-  Returned Values:
-    time array, `tarr`
-    $x$ position array, `xarr`
-    $y$ position array, `yarr`
-    $v_{x}$ velocity array, `vxarr`
-    $v_{y}$ velocity array, `vyarr`
+  Returned Values: 
+  * xarr: Array of x-position values, in m
+  * yarr: Array of y-position values, in m
+  * tarr: Array of time values, in s
+  * vxarr: Array of x-velocity values, in m/s
+  * vyarr: Array of y-velocity values, in m/s
   '''
   xarr_in,yarr_in,vx_in,vy_in,tarr_in = init(x0,y0,v0x,v0y,tmax,dt)
   xarr,yarr,vxarr,vyarr,tarr=calculate(xarr_in,yarr_in,tarr_in,vx_in,vy_in,dt,cromer=cromer)
