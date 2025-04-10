@@ -30,7 +30,7 @@ In our project, we'll try to model the motion of a skier going down at Lake Plac
 
 # Part I: Sliding Down the Incline 
 
-## Model:
+## Model
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d51d0ef3-dff3-4f02-9b4b-0553e2376fbe">
@@ -82,9 +82,29 @@ where, $B_D$ is the drag parameter, C is the coefficient of drag, $\rho$ density
 
 For the cross-sectional area, I simplified the area of the person as a rectangle but as we know skier usually crouch to make their cross-section smaller. So I took the height of the skier as 6ft and then doing crouched, I took off 2ft, so 4ft (1.22m) and for the width I put in the width of a skier as 0.45m. Also for the mass of the skier I put in 75 kg. 
 
-## Analysis: 
+## Analysis 
 
-## Results:
+For Part I, we need to model kinematic motion of an object that is sliding down an incline. In order to model this, we need a couple of different functions that we need to call in conjunction to each other. We have the `get_B2` function which takes on the cross-sectional area, the coefficient of drag and density of air to calculate the drag parameter of the skier. We also have the `a_x` function that takes in velocity, drag parameters, mass of the skier, angle of the incline and coefficient of kinetic friction to give you the acceleration. `get_B2` will be only be used once to get the input parameters of B2 while `a_x` will be called multiple times under `calculate` function. 
+
+The `calculate` function is the where the Euler method takes place. It takes in the initial conditions (initial position and velocity) and all the other input parameters (mass of the skier, angle of the incline, cross-sectional area and timestep). Then we'll initialize all the initial conditions into arrays and then using the Euler Method slowly calculate the position and velocity arrays. Since  we're taking into account air resistance, we need to keep a loop condition where it reaches the end of the slope as the x-component is aligned to the slope. 
+
+The `plot` function is what takes the calculated arrays from the `calculate` function and then plots them into graphs of position, velocity and acceleration vs time. 
+
+
+## Results
+
+When we run through the program, we get the following graph: 
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6d800b79-08d0-401a-b039-2a2ae9d70a80">
+</p> 
+
+As we can see in the graphs, the positions vs time is moving faster and faster as time goes on. This is supported by the velocity which is increasing more and more during the inrun slope. But as we can see that the slope of the velocity vs time is decreasing meaning while velocity is increasing, it is increasing a slower rate. This is confirmed by acceleration by time graph which shows acceleration going down. 
+
+Which makes sense since drag increases as velocity increases, so if we continued the model further, we would see the acceleration go down further until it reaches zero and the velocity becomes constant and the slope of position vs time graph becomes constant. The skier reached the end of the inrun slope in 7.10 seconds and reached the final velocity of 25.14 m/s. while acceleration went from 4.31 m/s^2 to 2.33 m/s^2. 
+
+According to this [article](https://www.nbcolympics.com/news/mens-downhill-pace-be-fastest-olympic-history), downhill ski races average between 60-70 mph while top speed go up to and in the range of 75-90 miles. Converting into m/s, we get 26.8 m/s. Which is pretty close to the final velocity of 25.14 m/s. 
+
 
 # Part II: The Jump! 
 
@@ -134,7 +154,9 @@ Therefore, from the acceleration equations of both components, we can use the Eu
 
 For this assumptions, the skier stretches his full body out but he's angled very steeply against the ground, decreasing the cross-sectional area of the skier. I went with 5ft(1.5m) while keeping the length the same (0.45m) as  in Part I. 
 
-## Analysis:  
+## Analysis
+
+Part II is a bit more complicated to analyze and make a model out of than Part I. In addition to the skier being in air, meaning both horizontal and vertical components of acceleration are taking effect, we also Since the skier has a line of motion, we need to take into account   
 
 ## Jumping Without Lift and Drag 
 
