@@ -12,4 +12,5 @@ This is the computational physics wiki done by Samyak Tuladhar. This documents a
 - [Lab IV](https://github.com/Samyak-DT/computational_physics/wiki/Lab-IV)
 - [Lab V](https://github.com/Samyak-DT/computational_physics/wiki/Lab-V)
 - [Lab VI](https://github.com/Samyak-DT/computational_physics/wiki/Lab-VI)
+- [Lab VII](https://github.com/Samyak-DT/computational_physics/wiki/Lab-VII)
 - [Midterm Project](https://github.com/Samyak-DT/computational_physics/wiki/Midterm-Project-Summary)
