@@ -212,6 +212,21 @@ Another interesting side effect is that since the main motion in the vertical di
 
 ## The Effect of Lift on Trajectory of the Skier 
 
+Now we'll put the model if we take into account lift and what changes it makes on the trajectory. 
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/f5b0504a-12f3-41f7-8ba4-eb15f6cc09bd">
+<br></br>
+Skier Trajectory with only Lift
+</p>
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/ec420441-a9e8-45f2-beca-c805c2338798">
+<br></br>
+</p>
+
+With only lift, at first it looks like a normal trajectory until it becomes almost parallel to the slope of the trajectory. It never touches the hill and I needed to constrain the model into modeling till the vertical height is zero or else the model breaks. As we can see the most interesting thing is to see the horizontal and vertical acceleration. The Horizontal Acceleration goes up until it reaches a peak at about 5 m/s^2 while the vertical acceleration goes up from the negative to the positive. Therefore, you can see the vertical velocity reach a low and then start increasing at the end. It is interesting to see how would the model handle longer time periods with a lighter mass and if it would never touch the ground (I assumed that vertical height zero everywhere is land and therefore the model ends). 
+
 ## Toward a More Realistic Model: Drag and Lift 
 
 Now we put both drag and lift to see how both will interact and see what the result will look like. 
@@ -229,7 +244,7 @@ Skier Trajectory with both Drag and Lift
 
 What is interesting to see is that, except the one with only lift, this one with both lift and drag reaches the longest horizontal distance it reaches b(~80m). Therefore, the putting air resistance into account, lift made more of a pronounced effect than drag, meaning it went further than the simple kinematic model without any drag or lift (~60m). Also the hoizontal velocity and acceleration was interesting to see as horizontal velocity decreases until at about 2.5 seconds, the velocity went back up. This was explained through the fact that horizontal acceleration was increasing from a negative value until it went positive at about 2.5 seconds. 
 
-Another interesting is to look at vertical velocity and acceleration. Compared to the model with just drag, the velocity went down much slower. Also the initial acceleration was lower than with just drag, but it also took longer for the acceleration to increase by the sam amount than in the model with only drag. Therefore, when accounting for drag might mean lower terminal velocity for the skier but longer time to reach that terminal velocity, which might cancel each other out but need more testing for it. ### 
+Another interesting is to look at vertical velocity and acceleration. Compared to the model with just drag, the velocity went down much slower. Also the initial acceleration was lower than with just drag, but it also took longer for the acceleration to increase by the sam amount than in the model with only drag. Therefore, when accounting for drag might mean lower terminal velocity for the skier but longer time to reach that terminal velocity, which might cancel each other out but need more testing for it. 
 
 # The Effect of Angle Relative to the Horizontal 
 
@@ -250,8 +265,13 @@ As we can see, the angles of the skies relative to the horizontal does make a ve
 | 29.0 | 0.8 | 1.0 | 86.7 | 13.9 | 101.2 | 
 | 36.5 | 1.0 | 1.3 | 97.2 | 7.87 | 113.3 | 
 
-As you can see there's a lot of variation between the angles. The range of total displacement of 30.1 m with the horizontal displacement range is 26.2 m while the vertical displacement range is 14.8 m. 
-
+As you can see there's a lot of variation between the angles. The range of total displacement of 30.1 m with the horizontal displacement range is 26.2 m while the vertical displacement range is 14.8 m. In kinematics without air resistance, 45 degrees is the best angle for the max range for any object trajectory and the above results still support that. But we need more drag-lift ratios about angles close to and over 45 degrees to test this assumption and if the best angle is higher or lower than 45 degrees.  
 
 # Summary 
+
+The goal of the project is to use the Euler Method to make a model that represents the Placid Lake ski jump in New York. For Part I, the results was just like the simple incline plane motion with the added complexity of the drag force slowing the skier a bit down. For Part II, we used all the different possibilities with drag and force. When there's no drag or lift, it looks a simple kinematic problem that is on a incline plane. With only drag, it definitely causes the horizontal range to drop as the drag slows the horizontal speed. When there's only lift, the skier trajectory becomes almost parallel to the slope and never touches the hill till it reaches the ground after the hill ends. With both drag and force, the lift has more influence than the drag force and therefore, the model with both lift and drag covers more distance than the perfect kinematic model without drag or lift. 
+
+We then took into account how the angle of the skies to the horizontal will affect the trajectory by using the values given to us by papers like Garden+2017 and the Journal of Biomechanics. They gives us different drag-lift ratio for different angles of the skies to the horizonal and seeing a lot of difference and seeing that the greater angle the skies are to the horizontal, the greater the range is up to 36.5 degrees. 
+
+And I think we can still put more complexity into account to make it more realistic. One thing is that we don't have a way to model the wind that can definitely affect the trajectory of the skier. Also it would be interesting to see the wind interact with the angle of the skies to the horizontal and the angle between the skies and how that interaction will affect trajectory. Another thing is the fact that the cross-sectional area is more simplified than actual cross-sectional area of the skier which will change as the angle of motion will change and will interact differently with the angle of skies to the horizontal or the angle between the skies. Therefore, there is still much to consider and improve the model to more accurately represent the realistic motion of a skier jump. 
 
