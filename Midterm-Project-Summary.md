@@ -206,6 +206,10 @@ Skier Trajectory when only drag is taken into account
 <br></br>
 </p>
 
+As you can see keeping drag into the model, does effect the model by quite a bit. The horizontal distance has shortened by about 10m. You can see the horizontal velocity decreasing as the drag force goes against the motion. You can also see the horizontal acceleration increasing as time goes on. This is because the drag force is decreasing the horizontal velocity and as the velocity decreases the drag force is also decreasing so the acceleration is increasing. 
+
+Another interesting side effect is that since the main motion in the vertical direction is going down, the drag force resists that and points up. This can be seen by that the initial vertical acceleration being higher than -9.8 m/s^2. In this model, you can see the initial drag force unable to fully overcome the acceleration due to gravity, therefore the vertical acceleration is still in the negative and the skier accelerates downwards. But as time passes, and the vertical velocity increases, the drag force increases in the opposite direction therefore, we can see the the vertical acceleration increases. We can't see it in this model but if the skier had more initial speed, he could have much more time in the air at which drag force will increase more and more until the drag force matches gravitational force and the skier will fall at a constant velocity called terminal velocity. 
+
 ## The Effect of Lift on Trajectory of the Skier 
 
 ## Toward a More Realistic Model: Drag and Lift 
@@ -223,8 +227,31 @@ Skier Trajectory with both Drag and Lift
 <br></br>
 </p>
 
-What is interesting to see is that, except the one with only lift, this one with both lift and drag 
+What is interesting to see is that, except the one with only lift, this one with both lift and drag reaches the longest horizontal distance it reaches b(~80m). Therefore, the putting air resistance into account, lift made more of a pronounced effect than drag, meaning it went further than the simple kinematic model without any drag or lift (~60m). Also the hoizontal velocity and acceleration was interesting to see as horizontal velocity decreases until at about 2.5 seconds, the velocity went back up. This was explained through the fact that horizontal acceleration was increasing from a negative value until it went positive at about 2.5 seconds. 
+
+Another interesting is to look at vertical velocity and acceleration. Compared to the model with just drag, the velocity went down much slower. Also the initial acceleration was lower than with just drag, but it also took longer for the acceleration to increase by the sam amount than in the model with only drag. Therefore, when accounting for drag might mean lower terminal velocity for the skier but longer time to reach that terminal velocity, which might cancel each other out but need more testing for it. ### 
 
 # The Effect of Angle Relative to the Horizontal 
 
+One thing we have not taken into account is the what the angle of the skis are relative to the horizontal, which will affect the ratio between lift and drag. Some papers like Garden+2017 and Journal of Biomechanics have estimated the lift to drag ration by using wind tunnel and numerical simulations. We are going to use these ratios to show all the trajectories taken by the skier all else being equal, varying the angle of skies by the changing the coefficient of drag and lift ratios. 
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/672ba4f9-9906-4677-8562-8b7d76ee305e">
+<br></br>
+Skier Trajectory with varying angle relative to the horizontal
+</p>
+
+As we can see, the angles of the skies relative to the horizontal does make a very difference in the finishing spots for the skier. As we can see in the above graph the bigger the angle, the more distance it covers. The most distance covered is with the angle of 36.5 degrees to the horizontal while the least distance is covered by 14 degrees to the horizontal. We can see the table below for more precise values  of distance. 
+
+| Angle ($\alpha$) | Drag Coefficient (CD) | Lift Coefficient (CL) | Final X-position(m) | Final Y-position(m) | Total Displacement(m) | 
+|--- | --- | --- | --- | --- | --- | 
+| 14.0 | 0.7 | 0.6 | 71.0 | 22.7 | 83.2 |
+| 21.5 | 0.7 | 0.8 | 80.8 | 16.6 | 94.7 |
+| 29.0 | 0.8 | 1.0 | 86.7 | 13.9 | 101.2 | 
+| 36.5 | 1.0 | 1.3 | 97.2 | 7.87 | 113.3 | 
+
+As you can see there's a lot of variation between the angles. The range of total displacement of 30.1 m with the horizontal displacement range is 26.2 m while the vertical displacement range is 14.8 m. 
+
+
 # Summary 
+
