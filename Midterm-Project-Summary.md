@@ -103,10 +103,10 @@ As we can see in the graphs, the positions vs time is moving faster and faster a
 
 Which makes sense since drag increases as velocity increases, so if we continued the model further, we would see the acceleration go down further until it reaches zero and the velocity becomes constant and the slope of position vs time graph becomes constant. The skier reached the end of the inrun slope in 7.10 seconds and reached the final velocity of 25.14 m/s. while acceleration went from 4.31 m/s^2 to 2.33 m/s^2. 
 
-According to this [article](https://www.nbcolympics.com/news/mens-downhill-pace-be-fastest-olympic-history), downhill ski races average between 60-70 mph while top speed go up to and in the range of 75-90 miles. Converting into m/s, we get 26.8 m/s. Which is pretty close to the final velocity of 25.14 m/s. 
+According to this [article](https://www.nbcolympics.com/news/mens-downhill-pace-be-fastest-olympic-history), downhill ski races average between 60-70 mph while top speed go up to and in the range of 75-90 miles. Converting into m/s, we get 26.8 m/s. Which is pretty close to the final velocity of 25.14 m/s that we get. 
 
 
-# Part II: The Jump! 
+# Part II: The Jump 
 
 ## Model: 
 
@@ -152,19 +152,78 @@ Therefore, from the acceleration equations of both components, we can use the Eu
 
 ### Assumptions: 
 
-For this assumptions, the skier stretches his full body out but he's angled very steeply against the ground, decreasing the cross-sectional area of the skier. I went with 5ft(1.5m) while keeping the length the same (0.45m) as  in Part I. 
-
+For this assumptions, the skier stretches his full body out but he's angled very steeply against the ground, decreasing the cross-sectional area of the skier. I went with 5ft(1.5m) while keeping the length the same (0.45m) as  in Part I. For this we used Gardan+2017, in order to get the coefficient of drag and lift as 0.8 and $1.2 \times 0.8 = 0.96$ which we'll feed into `get_B2` to the lift and drag parameter when we account for both drag and friction. 
 ## Analysis
 
-Part II is a bit more complicated to analyze and make a model out of than Part I. In addition to the skier being in air, meaning both horizontal and vertical components of acceleration are taking effect, we also Since the skier has a line of motion, we need to take into account   
+Part II is a bit more complicated to analyze and make a model out of than Part I. In addition to the skier being in air, meaning both horizontal and vertical components of acceleration are taking effect, we also Since the skier has a line of motion, we need to take that into account while doing the calculations. 
+
+First of all, we need to take into account that while the skier is traveling through the air, the height of the slope also changes. Therefore, we need to take into account, how much the slope decreases, as the skier moves horizontally. This is important as through each step, we need to compare the skier height to the height to the slope to end the simulation at the point where the skier height and the height of the hill matches. Therefore, the `get_hill_height` function has the parameter of the horizontal distance of the skier and returns the vertical height of the hill through some trigonometry. 
+
+We have acceleration in both horizontally and vertically we need two acceleration functions `get_ax_part2` and `get_ay_part2` which both takes in the horizontal and vertical velocity, the coefficient of lift and drag and the mass of the skier through using the two different formulas of acceleration we derived in the model in Part II. 
+
+Then we have `calculate_pt2` function which basically is the main function where all the calculations for position, velocity and acceleration take place. It takes in the initial conditions (initial x and y position, x and y velocity) , the timestep of the model, the coefficient of drag and lift and mass of the skier. It first initializes all the initial conditions and then using `get_ax_part2` and `get_ay_part2` to get the acceleration horizontally and vertically and using these in the Euler method, we can get the position and velocity arrays of both components. We loop this over the condition of a while loop until the vertical position of the last calculated array is greater than `get_hill_height` value of the last calculated horizontal distance.
+
+Then there's the `make_plots` and `plot_trajectory` which takes in the calculated functions done by `calculate_pt2` and then gives us graphs. `make_plots` gives us plots of the position, velocity and acceleration of x and y component in a nice 3x2 format with horizontal component plots on the left and vice versa. `plot_trajectory` meanwhile plots the actual trajectory of the skier and also shows the slope of the hill. 
+
+The `main` function is where all the functions gets called and the the results are shown. This also connects the results we got from Part I to Part II. It takes in cross-sectional area of the skier, coefficient of drag and lift. There's also optional parameters to change the timestep, the perpendicular velocity at the ramp and whether to display all the plots. 
+
+From the first part we know that the final velocity In Part I is 25.14 m/s We put that as our initial velocity. We now that the angle of the jump is -11 degrees. So we divide that initial velocity into its horizontal and vertical components. We give 2m/s as how fast the skier pushes off perpendicular to the slope at the run which we also divide into horizontal and vertical component to add to velocities we calculated earlier. We also give 2m above the slope height as the incline at the end is about 2 meters high 
+
+Then we call `calculate_pt2` function with all the initial conditions and we have a conditional to `plot_trajectory` and `make_plots` if the the Boolean `plotflag` is True. 
+
+Since, there's a lot of different aspects to Part II of this problem, we'll divide into different sections testing the model with and without drag and force to see how it deviates from the simple model of kinematics and how the final result with both life and drag is realistic.  
 
 ## Jumping Without Lift and Drag 
 
+First we test the model without any drag or lift. It should behave like any kinematics problems we've done without taking into account air resistance. Just that we do the kinematics problem down the incline. 
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/eefcb15d-d53d-49cd-b2a9-1a22e3551dec">
+<br></br>
+Skier Trajectory Without Lift or Drag
+</p>
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/0d3af54b-b15f-4f65-a751-35215925b7ec">
+<br></br>
+</p>
+
+As we can see above, it is just as predicted, it acts like a kinematics problems not taking into account air resistance. The horizontal position is increasing steadily since we have no forces acting on the horizontal side, meaning that it has a constant speed and no acceleration. As for the vertical side, its position in a parabolic arc, as its velocity decreases as a constant since the acceleration is just acceleration due to gravity is 9.8 m/s^2. 
+
+
 ## The Effect of Drag on the Trajectory of the Skier 
+
+Now we put in some drag in but no lift that the skier can gain from the angle. It will be interesting to see how the trajectory will be affected. 
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/7b8cdef2-95d8-4a60-9068-028843ee0126">
+<br></br>
+Skier Trajectory when only drag is taken into account 
+</p>
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/1686c78a-9a60-448d-95b1-a1a8948ab2c5">
+<br></br>
+</p>
 
 ## The Effect of Lift on Trajectory of the Skier 
 
 ## Toward a More Realistic Model: Drag and Lift 
+
+Now we put both drag and lift to see how both will interact and see what the result will look like. 
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c272812a-b594-4a63-86a6-718ad9d41bab">
+<br></br>
+Skier Trajectory with both Drag and Lift 
+</p>
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/7edc7a43-405e-41bf-9dec-c27f09f1f7d8">
+<br></br>
+</p>
+
+What is interesting to see is that, except the one with only lift, this one with both lift and drag 
 
 # The Effect of Angle Relative to the Horizontal 
 
