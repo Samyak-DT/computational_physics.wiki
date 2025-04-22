@@ -177,6 +177,46 @@ plt.title("Waveforms of Trumpet")
 plt.tight_layout()
 ```
 
-Taking out the Fourier Transforms of both waveforms, leads to pretty different in the fact 
+Taking out the Fourier Transforms of both waveforms, leads to pretty different looking waves. The frequency graph of the piano has much less noise than the frequency graph of trumpet which makes sense as piano is strings making a sound, while trumpet has a human mouth blowing air into the instrument. Both of them have the same highest peaks which when calculated leads to C4 Note at 264 Hz. This is within the audible range between 20Hz-20,000Hz. 
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/767e93b4-052a-495b-a433-e1be724499cb">
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/62601187-6e4c-4561-a243-93ed4c35e2c0">
+</p>
+
+Code: 
+
+```python 
+# compute the Fourier transform of the piano data using rfft
+# save the results as Ypiano
+Ypiano=np.fft.rfft(piano)
+# set Ppiano to the absolute value of Ypiano
+Ppiano=np.abs(Ypiano)
+# compute the Fourier transform of the trumpet data using rfft
+# save the results as Ytrumpet
+Ytrumpet=np.fft.rfft(trumpet)
+# set Ptrumpet to the absolute value of Ytrumpet
+Ptrumpet=np.abs(Ytrumpet)
+
+# calculate the time array
+timearr=np.arange(len(piano))/44100
+# calculate dt
+dt=timearr[1]-timearr[0]
+# convert the output from rfft to a frequency spectrum
+n = len(timearr)
+freq=np.fft.rfftfreq(n,d = dt)
+
+# plot power vs frequency for piano
+plt.plot(freq,Ppiano)
+plt.title("Frequency Graph of Piano")
+#plt.xlim(0,5000)
+plt.show()
+# plot power vs frequency for trumpet
+plt.plot(freq,Ptrumpet)
+plt.title("Frequency Graph of Trumpet")
+
+```
 
